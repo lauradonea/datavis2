@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 500,
+  "height": 300,
+  "data": {"url": "emdat_2000-2026_all_data.csv"},
+  "transform": [
+    {"filter": "datum['Total Deaths'] != null"}
+  ],
+  "mark": {"type": "bar"},
+  "encoding": {
+    "x": {
+      "field": "Start Year",
+      "type": "ordinal",
+      "title": "Year",
+      "axis": {"labelAngle": -45}
+    },
+    "y": {
+      "aggregate": "sum",
+      "field": "Total Deaths",
+      "type": "quantitative",
+      "title": "Total Deaths",
+      "axis": {"format": ",.0f"}
+    },
+    "color": {
+      "value": "#e8612a"
+    },
+    "tooltip": [
+      {"field": "Start Year", "title": "Year"},
+      {"aggregate": "sum", "field": "Total Deaths", "title": "Total Deaths", "format": ",.0f"}
+    ]
+  }
+}

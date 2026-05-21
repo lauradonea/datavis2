@@ -1,0 +1,48 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 600,
+  "height": 400,
+  "layer": [
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/world-110m.json",
+        "format": {"type": "topojson", "feature": "countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e8e8e8", "stroke": "#999999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {"url": "emdat_2000-2026_all_data.csv"},
+      "transform": [
+        {"filter": "datum.Latitude != null && datum.Longitude != null && datum['Total Deaths'] != null"}
+      ],
+      "mark": {"type": "circle", "opacity": 0.7},
+      "encoding": {
+        "longitude": {"field": "Longitude", "type": "quantitative"},
+        "latitude": {"field": "Latitude", "type": "quantitative"},
+        "size": {
+          "field": "Total Deaths",
+          "type": "quantitative",
+          "scale": {"range": [10, 1500], "type": "sqrt"},
+          "legend": {"title": "Deaths", "orient": "bottom-right"}
+        },
+        "color": {
+          "field": "Region",
+          "type": "nominal",
+          "scale": {
+            "domain": ["Asia", "Americas", "Europe", "Africa", "Oceania"],
+            "range": ["#e8612a", "#3a9bd5", "#f0c040", "#4caf7d", "#9b59b6"]
+          },
+          "legend": {"title": "Region", "orient": "bottom-left"}
+        },
+        "tooltip": [
+          {"field": "Country", "title": "Country"},
+          {"field": "Start Year", "title": "Year"},
+          {"field": "Magnitude", "title": "Magnitude", "format": ".1f"},
+          {"field": "Total Deaths", "title": "Deaths", "format": ",.0f"},
+          {"field": "Region", "title": "Region"}
+        ]
+      }
+    }
+  ],
+  "projection": {"type": "naturalEarth1"}
+}

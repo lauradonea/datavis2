@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Vis 2 - Laura D</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/purecss@2.0.3/build/pure-min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Source Sans Pro', sans-serif; }
+    body { background-color: lightgray; }
+    .page { width: 1000px; background-color: white; margin: auto; padding: 50px; }
+    .vis-container { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="pure-g">
+      <div class="pure-u-1-1">
+        <h1>Global Earthquakes versus Australian Earthquakes</h1>
+      </div>
+    </div>
+
+    <div class="pure-g">
+      <div class="pure-u-1-3">
+        <h2>Dot Map of Australian Earthquakes</h2>
+        <p>from 2000-2026, observe that there aren't many high magnitude earthquakes</p>
+        <p> Some earthquakes originate inside the water, hence the dots not on land</p>
+      </div>
+      <div class="pure-u-2-3">
+        <div id="vis1" class="vis-container"></div>
+      </div>
+    </div>
+
+
+<!-- GLOBAL MAP VIS 2-->
+  <div class="pure-g">
+    <div class="pure-u-2-3">
+      <div id="vis2" class="vis-container"></div>
+    </div>
+    <div class="pure-u-1-3">
+      <div class="description description-right">
+        <h2>The global toll - 795,000 lives lost since 2000</h2>
+        <p>While Australia records thousands of earthquakes without a single disaster-level event, the same tectonic forces elsewhere have been catastrophic. Asia's plate boundary zones account for the overwhelming majority of deaths.</p>
+      </div>
+    </div>
+  </div>
+
+<!-- Chart 3 - Top 15 deadliest -->
+<div class="pure-g">
+  <div class="pure-u-1-1">
+    <h2>Fifteen earthquakes account for over 80% of all deaths</h2>
+    <p>The deadliest events cluster in Asia and the Americas, where dense populations and informal construction amplify any geological event.</p>
+  </div>
+</div>
+<div class="pure-g">
+  <div class="pure-u-1-1">
+    <div id="vis3" class="vis-container"></div>
+  </div>
+</div>
+
+<!-- Chart 4 - Deaths by year -->
+<div class="pure-g">
+  <div class="pure-u-1-1">
+    <h2>Two events dominate the global death toll</h2>
+    <p>The 2004 Indian Ocean earthquake and 2010 Haiti earthquake alone account for the majority of all earthquake deaths since 2000.</p>
+  </div>
+</div>
+<div class="pure-g">
+  <div class="pure-u-1-1">
+    <div id="vis4" class="vis-container"></div>
+  </div>
+</div>
+
+  <script>
+    vegaEmbed('#vis1', 'aus_map1.json', {"actions": false})
+    vegaEmbed('#vis2', 'global_map.json', {"actions": false})
+    vegaEmbed('#vis3', 'top15.json', {"actions": false})
+    vegaEmbed('#vis4', 'deaths_by_year.json', {"actions": false})
+  </script>
+</body>
+</html>

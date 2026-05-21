@@ -1,0 +1,69 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 600,
+  "height": 500,
+  "params": [
+    {
+      "name": "year_filter",
+      "value": 2000,
+      "bind": {
+        "input": "range",
+        "min": 2000,
+        "max": 2026,
+        "step": 1,
+        "name": "Year: "
+      }
+    },
+    {
+      "name": "show_all",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Show all years "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "url": "https://vega.github.io/vega-datasets/data/world-110m.json",
+        "format": {"type": "topojson", "feature": "countries"}
+      },
+      "mark": {"type": "geoshape", "fill": "#e8e8e8", "stroke": "#999999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {"url": "aus_map.csv"},
+      "transform": [
+        {"filter": "datum.preferred_magnitude >= 2.5"},
+        {"filter": "show_all || year(datum.origin_time) == year_filter"}
+      ],
+      "mark": {"type": "circle", "opacity": 0.5},
+      "encoding": {
+        "longitude": {"field": "longitude", "type": "quantitative"},
+        "latitude": {"field": "latitude", "type": "quantitative"},
+        "size": {
+          "field": "preferred_magnitude",
+          "type": "quantitative",
+          "scale": {"range": [2, 120]},
+          "legend": {"title": "Magnitude", "orient": "bottom-right"}
+        },
+        "color": {
+          "field": "preferred_magnitude",
+          "type": "quantitative",
+          "scale": {
+            "domain": [2, 3, 4, 5, 7],
+            "range": ["#91bfdb", "#ffffbf", "#fc8d59", "#d73027", "#7f0000"]
+          },
+          "legend": {"title": "Magnitude", "orient": "bottom-left"}
+        },
+        "tooltip": [
+          {"field": "description", "title": "Location"},
+          {"field": "preferred_magnitude", "title": "Magnitude", "format": ".1f"},
+          {"field": "depth", "title": "Depth (km)", "format": ".1f"},
+          {"field": "nearby_place1", "title": "Nearest place"}
+        ]
+      }
+    }
+  ],
+  "projection": {"type": "mercator", "center": [134, -27], "scale": 570}
+}
